@@ -7,7 +7,6 @@
 
 - name: Get nextcloud status
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: status --output=json
   become: true
   register: _nc_status
@@ -15,7 +14,6 @@
 
 - name: Get Nextcloud instance ID
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: config:system:get instanceid
   become: true
   register: _nc_id
@@ -29,7 +27,6 @@
   block:
   - name: Get the data directory
     nextcloud.admin.run_occ:
-      nextcloud_path: "{{ nextcloud_webroot }}"
       command: config:system:get datadirectory
     become: true
     register: nc_data_dir
@@ -40,7 +37,6 @@
 
 - name: Get the list of apps installed
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: app:list --output=json
   become: true
   register: _nc_app_list
@@ -48,7 +44,6 @@
 
 - name: Get the list of users
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: user:list --output=json
   become: true
   register: _nc_user_list
@@ -63,31 +58,26 @@
   block:
   - name: Get database type
     nextcloud.admin.run_occ:
-      nextcloud_path: "{{ nextcloud_webroot }}"
       command: config:system:get dbtype
     register: _nc_dbtype
     changed_when: false
   - name: Get DB host
     nextcloud.admin.run_occ:
-      nextcloud_path: "{{ nextcloud_webroot }}"
       command: config:system:get dbhost
     register: _nc_dbhost
     changed_when: false
   - name: Get DB name
     nextcloud.admin.run_occ:
-      nextcloud_path: "{{ nextcloud_webroot }}"
       command: config:system:get dbname
     register: _nc_dbname
     changed_when: false
   - name: Get DB user
     nextcloud.admin.run_occ:
-      nextcloud_path: "{{ nextcloud_webroot }}"
       command: config:system:get dbuser
     register: _nc_dbuser
     changed_when: false
   - name: Get DB password
     nextcloud.admin.run_occ:
-      nextcloud_path: "{{ nextcloud_webroot }}"
       command: config:system:get dbpassword
     register: _nc_dbpassword
     changed_when: false

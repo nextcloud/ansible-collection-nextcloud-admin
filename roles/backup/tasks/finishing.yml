@@ -18,7 +18,6 @@
 
 - name: Leave maintenance mode
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: maintenance:mode --off"
   become: true
   register: __leave_maintenance
