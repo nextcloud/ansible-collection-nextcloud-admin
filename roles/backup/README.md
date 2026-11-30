@@ -27,6 +27,8 @@ nextcloud_webroot: "/opt/nextcloud"
 nextcloud_websrv_user: "www-data" # you may need to change this to the nextcloud file owner depending of your setup and OS
 ```
 
+Within this role, `nextcloud_webroot` is the default `nextcloud_path` argument of the `occ` modules: the role's tasks do not need to pass it again.
+
 ### Adjusting the backup owner
 The backup owner can be adjusted with. This may be useful when operating user is different than nextcloud's process owner.
 

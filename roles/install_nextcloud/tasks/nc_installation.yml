@@ -37,7 +37,6 @@
     - name: nc_installation | Run Nextcloud installation
       become: true
       nextcloud.admin.server_install:
-        nextcloud_path: "{{ nextcloud_webroot }}"
         options: >-
           {{ {
             'admin_user': nextcloud_admin_name,
@@ -66,7 +65,6 @@
 - name: nc_installation | Set Trusted Domains
   become: true
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: >-
       config:system:set
       trusted_domains {{ item.0 }}
@@ -76,7 +74,6 @@
 - name: nc_installation | Set Trusted Proxies
   become: true
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: >-
        config:system:set
        trusted_proxies {{ item.0 }}
@@ -86,7 +83,6 @@
 - name: nc_installation | Set Nextcloud settings in config.php
   become: true
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: >-
       config:system:set
       {{ item.name }}
@@ -97,7 +93,6 @@
 - name: nc_installation | Set Redis Server
   become: true
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: >-
       config:system:set {{ item.name }}
       --value {{ item.value }}{% if item.value | type_debug == 'bool' %} --type=boolean{% endif %}
@@ -124,7 +119,6 @@
 - name: nc_installation | Set Cron method to Crontab
   become: true
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: background:cron
   when: (nextcloud_background_cron | bool)
 
@@ -159,7 +153,6 @@
 
 - name: nc_installation | Disable Nextcloud apps
   nextcloud.admin.app:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     state: disabled
     name: "{{ item }}"
   become: true
