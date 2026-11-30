@@ -1,2 +1,13 @@
 ---
 requires_ansible: '>=2.19.0'
+action_groups:
+  occ:
+    - app
+    - app_info
+    - group
+    - group_list
+    - maintenance_mode
+    - run_occ
+    - server_install
+    - user
+    - user_list

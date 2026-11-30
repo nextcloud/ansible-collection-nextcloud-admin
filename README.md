@@ -131,6 +131,23 @@ It's preferable to use content in this collection using their Fully Qualified Co
         command: app:list
 ```
 
+To avoid repeating the common `occ` parameters (`nextcloud_path`, `php_runtime`) on every task, use the `nextcloud.admin.occ` action group with `module_defaults`:
+
+```yaml
+---
+- hosts: nextcloud_host
+  gather_facts: false
+  become: true
+  module_defaults:
+    group/nextcloud.admin.occ:
+      nextcloud_path: /var/www/nextcloud
+      php_runtime: php8.3
+  tasks:
+    - name: list installed apps
+      nextcloud.admin.run_occ:
+        command: app:list
+```
+
 If upgrading older playbooks from <2.0.0, you can minimise your changes by defining `collections` in your play and refer to this collection's role as `install_nextcloud`, instead of `nextcloud.admin.install_nextcloud`, as in this example:
 
 ```yaml
