@@ -253,6 +253,8 @@ nextcloud_webroot: "/opt/nextcloud"
 
 The Nextcloud root directory.
 
+Within this role, `nextcloud_webroot` is the default `nextcloud_path` argument of the `occ` modules (`run_occ`, `app`, `user`, `group`, etc.): the role's tasks do not need to pass it again.
+
 ```yaml
 nextcloud_data_dir: "/var/ncdata"
 ```
