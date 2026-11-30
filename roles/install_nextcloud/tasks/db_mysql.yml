@@ -82,14 +82,14 @@
   check_mode: false
 
 - name: db_mysql | Remove anonymous MySQL users
-  community.mysql.mysql_user:
+  ansible.mysql.mysql_user:
     name: ""
     host: "{{ item }}"
     state: absent
   with_items: "{{ mysql_anonymous_hosts.stdout_lines | default([]) }}"
 
 - name: db_mysql | Remove MySQL test database
-  community.mysql.mysql_db:
+  ansible.mysql.mysql_db:
     name: 'test'
     state: absent
 
@@ -100,8 +100,8 @@
     mode: 0600
   notify: Restart mysql
 
-- name: db_mysql | Add Database {{ nextcloud_db_name }}"
-  community.mysql.mysql_db:
+- name: db_mysql | Add Database {{ nextcloud_db_name }}
+  ansible.mysql.mysql_db:
     name: "{{ nextcloud_db_name }}"
     login_user: root
     login_password: "{{ nextcloud_mysql_root_pwd }}"
@@ -109,7 +109,7 @@
     state: present
 
 - name: db_mysql | Configure the database user
-  community.mysql.mysql_user:
+  ansible.mysql.mysql_user:
     name: "{{ nextcloud_db_admin }}"
     password: "{{ nextcloud_db_pwd }}"
     priv: "{{ nextcloud_db_name }}.*:ALL"

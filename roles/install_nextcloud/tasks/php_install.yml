@@ -44,7 +44,7 @@
     name: "php{{ php_ver }}-{{ db_driver }}{{ '*' if nextcloud_db_backend == 'sqlite' else '' }}"
     state: present
   vars:
-    db_driver: "{{ (nextcloud_db_backend in ['mysql', 'mariadb'])|ternary('mysql', nextcloud_db_backend) }}"
+    db_driver: "{{ (nextcloud_db_backend in ['mysql', 'mariadb']) | ternary('mysql', nextcloud_db_backend) }}"
 
 - name: php_install | Install PHP APCu package
   ansible.builtin.package:

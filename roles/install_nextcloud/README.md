@@ -28,11 +28,11 @@ $ pip install netaddr
 
 - `ansible.utils` (`ipwrap` filter)
 - `community.general` (`apache2_module` module)
-- `community.mysql` (MySQL/MariaDB database setup)
+- `ansible.mysql` (MySQL/MariaDB database setup)
 - `community.postgresql` (PostgreSQL database setup)
 
 ```bash
-$ ansible-galaxy collection install ansible.utils community.general community.mysql community.postgresql
+$ ansible-galaxy collection install ansible.utils community.general ansible.mysql community.postgresql
 ```
 
 ### Setup module:

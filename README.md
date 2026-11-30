@@ -79,7 +79,7 @@ The `ipwrap` filter used by the `install_nextcloud` role relies on the [network 
 |---|---|---|
 | `install_nextcloud` | `ansible.utils` | `ipwrap` filter |
 | `install_nextcloud` | `community.general` | `apache2_module` module |
-| `install_nextcloud` | `community.mysql` | MySQL/MariaDB database setup |
+| `install_nextcloud` | `ansible.mysql` | MySQL/MariaDB database setup |
 | `install_nextcloud` | `community.postgresql` | PostgreSQL database setup |
 | `backup` | `community.general` | `archive` module |
 | `upgrade` | `ansible.utils` | `from_xml` filter |
