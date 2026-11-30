@@ -18,7 +18,7 @@ class ActionModule(ActionBase):
         # argument value precedence: args > task_vars > environment
         nextcloud_path = (
             self._task.args.get("nextcloud_path")
-            or task_vars.get("nextcloud_path")
+            or self._templar.template(task_vars.get("nextcloud_path"))
             or os.getenv("NEXTCLOUD_PATH")
         )
         if nextcloud_path:
@@ -29,7 +29,7 @@ class ActionModule(ActionBase):
         # argument value precedence: args > task_vars > environment > default
         php_runtime = (
             self._task.args.get("php_runtime")
-            or task_vars.get("nextcloud_php_runtime")
+            or self._templar.template(task_vars.get("nextcloud_php_runtime"))
             or os.getenv("NEXTCLOUD_PHP_RUNTIME")
         )
         if php_runtime:
