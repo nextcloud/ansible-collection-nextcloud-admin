@@ -12,7 +12,6 @@
   nextcloud.admin.app:
     name: "{{ nc_app_name }}"
     state: present
-    nextcloud_path: "{{ nextcloud_webroot }}"
   when:
     - (nc_app_source is string) and (nc_app_source | length == 0)
     - nc_app_name not in nc_available_apps.disabled
@@ -39,7 +38,6 @@
   nextcloud.admin.app:
     name: "{{ nc_app_name }}"
     state: present
-    nextcloud_path: "{{ nextcloud_webroot }}"
   changed_when: true
 
 - name: "nc_apps | Configure the application \"{{ nc_app_name }}\""
@@ -48,7 +46,6 @@
   become: true
   nextcloud.admin.run_occ:
     command: config:app:set {{ nc_app_name }} {{ item_cfg.key }} --value="{{ item_cfg.value }}"
-    nextcloud_path: "{{ nextcloud_webroot }}"
   with_dict: "{{ nc_app_cfg.conf | default({}) }}"
   loop_control:
     loop_var: item_cfg

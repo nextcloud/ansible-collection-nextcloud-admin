@@ -95,7 +95,6 @@
     - name: Lists the number of apps available in the instance
       nextcloud.admin.run_occ:
         command: app:list --output=json_pretty --no-warnings
-        nextcloud_path: "{{ nextcloud_webroot }}"
       become: true
       changed_when: false
       check_mode: false
@@ -116,7 +115,6 @@
 
 - name: Add indices
   nextcloud.admin.run_occ:
-    nextcloud_path: "{{ nextcloud_webroot }}"
     command: db:add-missing-indices
   become: true
   register: nc_indices_cmd
