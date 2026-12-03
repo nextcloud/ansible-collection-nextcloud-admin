@@ -110,3 +110,6 @@ tests/output
 .ansible
 ansible.cfg
 collections/
+# OpenCode: keep shared commands, ignore local state (may contain credentials)
+.opencode/*
+!.opencode/commands/

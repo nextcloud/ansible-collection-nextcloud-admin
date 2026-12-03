@@ -1,0 +1,27 @@
+{
+  "integration": "speckit",
+  "version": "1.4.8.dev0",
+  "installed_at": "2026-12-03T23:13:38.598409+00:00",
+  "files": {
+    ".specify/scripts/python/check_prerequisites.py": "367e0e7cf8d384167aa60d2a99ba8d40ef9ca1e49b8a35f3ec44c9c759416600",
+    ".specify/scripts/python/resolve_template.py": "10b8ca3ca5ce2f668454e0ad19b1fe38e7f3303f3b9192f3b7345292de56fe0a",
+    ".specify/scripts/python/common.py": "8ba3c90ac3afacb43a603fc48e493de0636f518b19058790e151c45c632659d1",
+    ".specify/scripts/python/setup_plan.py": "19e2cdff79e6c4d96d6a525cb3b62a4327feafad0300d9b568c9ca777827bf5e",
+    ".specify/scripts/python/setup_tasks.py": "1ac4e0566cee1cdf812a6254b20321e85fb4054f94a98efb485855ba18926a40",
+    ".specify/scripts/python/create_new_feature.py": "0cee2a1d0848be6f9d544d5410717ba3f54875b21b1b8a57a68afcb00e0923ca",
+    ".specify/scripts/python/markdown_sections.py": "2611930fa22f3a7747ed465e45c410a65c8f5afb0451b6bea96a6dbc9b7954f3",
+    ".specify/scripts/bash/create-new-feature.sh": "1a06ff6b3124a2b3ecbd15230d830b11802fe0192413fc267d6751c92456a39d",
+    ".specify/scripts/bash/setup-plan.sh": "5a64d608ab33a74de1fdd0630123d11073df05ff22778cfa3d1d49fca7726026",
+    ".specify/scripts/bash/setup-tasks.sh": "cf6e99575a24b64ac01ffa3a50a40971ba95e3c1ec269b9a6dc3e35bbbb09191",
+    ".specify/scripts/bash/check-prerequisites.sh": "ac3d9bfd836c4e873bfb8fb5d898ba4c1d2f80d3488c2298148408a3830ac8d1",
+    ".specify/scripts/bash/resolve-template.sh": "829e227096abc8bf0889889ec9f792f503ca5d395b7836a8a7eb739ee75214e7",
+    ".specify/scripts/bash/common.sh": "b2a6ed7efdcce4ff485f86711cee4a1cec43563688d06ac6809ac2dbff456b5b",
+    ".specify/scripts/bash/markdown_sections.py": "2611930fa22f3a7747ed465e45c410a65c8f5afb0451b6bea96a6dbc9b7954f3",
+    ".specify/templates/constitution-template.md": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3",
+    ".specify/templates/plan-template.md": "5ef0e4c97b36e9f91372dc6eb8e5a7e515af8958cf1a9286e43a1ebd9bd48540",
+    ".specify/templates/spec-template.md": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e",
+    ".specify/templates/tasks-template.md": "c731575d8099b3f871861186fbd1a592b51b2ba57fb99e1a0dab439ff6d5608f",
+    ".specify/templates/checklist-template.md": "3f4124a13ffbc0c2d8e979d9a08248f29ce53cc6c324a8303a6ae0d231b78836",
+    ".specify/.gitignore": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88"
+  }
+}
