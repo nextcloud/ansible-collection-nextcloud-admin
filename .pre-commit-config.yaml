@@ -5,13 +5,16 @@ repos:
     hooks:
       - id: yamllint
         args: ["-c=.yamllint.yml", "."]
+        exclude: ^\.specify/
   - repo: https://github.com/ansible-community/ansible-lint.git
     rev: v26.11.1
     hooks:
       - id: ansible-lint
         files: \.(yaml|yml)$
+        exclude: ^\.specify/
   - repo: https://github.com/psf/black
     rev: 26.10.1
     hooks:
       - id: black
         language_version: python3
+        exclude: ^\.specify/

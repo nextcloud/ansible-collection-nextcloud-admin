@@ -91,7 +91,7 @@ jobs:
 
       - name: Run sanity tests
         run: |
-          ansible-test sanity --requirements
+          ansible-test sanity --requirements --exclude '.specify/*'
 
   molecule_test:
     if: ${{ inputs.run_molecule }}

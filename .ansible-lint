@@ -1,3 +1,5 @@
 ---
+exclude_paths:
+  - .specify
 skip_list:
   - var-naming[no-role-prefix]
