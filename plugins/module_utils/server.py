@@ -69,6 +69,73 @@ class NCServer:
     def occ(self, command: str | list[str], **kwargs) -> tuple[int, str, str, bool]:
         return run_occ(self.module, command=command, **kwargs)
 
+    def build_occ_args(
+        self,
+        command: str,
+        *args: str,
+        on_invalid: str = "error",
+        **kwargs: Any,
+    ) -> list[str]:
+        """
+        Build the argument list for an occ command from the discovered command specs.
+
+        Arguments:
+            command: occ command name, e.g. "user:add".
+            *args: Positional argument values, in the order defined by the spec.
+            on_invalid: Policy for invalid input. Only "error" is supported for now.
+                Other values are reserved for later.
+            **kwargs: Options, with "_" in place of "-" (display_name -> --display-name).
+
+        Returns:
+            The argument list to pass to run_occ, without the common options
+            (--no-interaction, --no-warnings, --no-ansi) added by the wrapper.
+
+        Rules:
+            1. The command must exist in the discovered specs, otherwise raise (always).
+            2. Every required argument must be provided, otherwise raise (always).
+            3. Extra positional arguments follow on_invalid, unless the spec is variadic.
+            4. Unknown options follow on_invalid.
+            5. A flag (accept_value false) is emitted when True, omitted when False or None.
+               Any other value follows on_invalid.
+            6. An option requiring a value and given none follows on_invalid.
+            7. A repeatable option takes a list; a scalar value is wrapped in a list.
+            8. None values are never emitted.
+            9. Warnings are reported through module.warn().
+
+        Postcondition:
+            When no exception is raised, the returned list only contains options
+            known from the specs, in a form accepted by occ.
+
+        See specs/001-occ-interface/spec.md for this feature and
+        .specify/memory/constitution.md for the project constraints.
+        """
+        pass
+
+    def run(
+        self,
+        command: str,
+        *args: str,
+        on_invalid: str = "error",
+        **kwargs: Any,
+    ) -> str:
+        """
+        Build the argument list for an occ command and execute it.
+
+        Arguments:
+            command: occ command name, e.g. "user:add".
+            *args: Positional argument values, in the order defined by the spec.
+            on_invalid: Policy for invalid input. Only "error" is supported for now.
+                Other values are reserved for later.
+            **kwargs: Options, with "_" in place of "-" (display_name -> --display-name).
+
+        Returns:
+            The standard output of the occ command.
+
+        See specs/001-occ-interface/spec.md for this feature and
+        .specify/memory/constitution.md for the project constraints.
+        """
+        pass
+
     def _get_occ_commands(self) -> dict[str, list[str]]:
         command_list: list[dict[str, Any]] = json.loads(
             self.occ(command=["list", "--format=json", "--no-warnings"])[1]
