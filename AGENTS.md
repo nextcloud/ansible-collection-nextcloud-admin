@@ -12,7 +12,7 @@
 - Core execution code: `module_utils/nc_tools.py` (`run_occ`, `run_php_inline`), `module_utils/server.py` (`NCServer`, which runs `occ status` at init).
 - Unit tests: `tests/unit/`. Integration playbooks: `tests/nextcloud_*.yml`. Molecule scenario: `extensions/molecule/default/`.
 - Modules run remotely on the Nextcloud host: `module_utils` may only use the standard library and `ansible.module_utils`.
-- `specs/` (feature specs), `.specify/` (Spec Kit), `.opencode/` and `AGENTS.md` are listed in `build_ignore` in `galaxy.yml`. Keep it in sync when adding top-level dev-only directories.
+- `specs/` (feature specs), `.specify/` (Spec Kit), `.opencode/`, `AGENTS.md` and `tests/` are listed in `build_ignore` in `galaxy.yml`. Keep it in sync when adding top-level dev-only directories.
 - `.opencode/` is ignored by `.gitignore` except `.opencode/commands/` (shared Spec Kit commands). Local OpenCode state there may hold credentials.
 - `.specify/` is not in `.gitignore`. Decide explicitly what to commit.
 

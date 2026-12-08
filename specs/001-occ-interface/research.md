@@ -23,7 +23,7 @@ Arguments:
 - Semantics as in the Symfony console documentation above.
 - Default types: `null`, `str`, `list`.
 
-Namespaces:
+Namespaces (observed only: not part of the v1 model, see data-model.md):
 - Keys: `id`, `commands` (list of command names).
 
 The JSON shape is produced by the Symfony console descriptor (`JsonDescriptor`),

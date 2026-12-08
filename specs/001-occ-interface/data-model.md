@@ -9,7 +9,6 @@ https://docs.python.org/3/library/dataclasses.html
   `default: str | list[str] | None`.
 - `CommandSpec`: `name`, `hidden: bool`, `arguments: tuple[ArgumentSpec, ...]`,
   `options: dict[str, OptionSpec]` keyed by the name without dashes.
-- Namespaces: mapping from namespace id to a tuple of command names.
 
 Typing choices:
 - `X | Y` unions in annotations: https://docs.python.org/3/library/stdtypes.html#types-union
