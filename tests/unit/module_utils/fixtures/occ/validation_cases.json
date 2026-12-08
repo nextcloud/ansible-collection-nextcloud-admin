@@ -1,0 +1,6334 @@
+{
+ "semantics": "outcome is occ's parser decision: parser_accepted means the arguments were valid, not that the command succeeded. rc is the exit code when executed is true. Messages are not stored: only the decision is.",
+ "status": {
+  "installed": true,
+  "version": "35.0.1.1",
+  "versionstring": "35.0.1",
+  "edition": "",
+  "maintenance": false,
+  "needsDbUpgrade": false,
+  "productname": "Nextcloud",
+  "extendedSupport": false
+ },
+ "cases": [
+  {
+   "command": "activity:send-mails",
+   "kind": "minimal",
+   "argv": [
+    "activity:send-mails"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "activity:send-mails",
+   "kind": "value_required_missing",
+   "argv": [
+    "activity:send-mails",
+    "--limit"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "admin-delegation:add",
+   "kind": "minimal",
+   "argv": [
+    "admin-delegation:add",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 2,
+   "executed": true
+  },
+  {
+   "command": "admin-delegation:add",
+   "kind": "missing_required_arg",
+   "argv": [
+    "admin-delegation:add"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "admin-delegation:remove",
+   "kind": "minimal",
+   "argv": [
+    "admin-delegation:remove",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "admin-delegation:remove",
+   "kind": "missing_required_arg",
+   "argv": [
+    "admin-delegation:remove"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "admin-delegation:show",
+   "kind": "minimal",
+   "argv": [
+    "admin-delegation:show"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "app:disable",
+   "kind": "minimal",
+   "argv": [
+    "app:disable",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "app:disable",
+   "kind": "variadic_one",
+   "argv": [
+    "app:disable",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "app:enable",
+   "kind": "minimal",
+   "argv": [
+    "app:enable",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:enable",
+   "kind": "value_required_missing",
+   "argv": [
+    "app:enable",
+    "x",
+    "--groups"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:enable",
+   "kind": "flag_with_value",
+   "argv": [
+    "app:enable",
+    "x",
+    "--force=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:enable",
+   "kind": "variadic_one",
+   "argv": [
+    "app:enable",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:getpath",
+   "kind": "minimal",
+   "argv": [
+    "app:getpath",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:getpath",
+   "kind": "missing_required_arg",
+   "argv": [
+    "app:getpath"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:install",
+   "kind": "minimal",
+   "argv": [
+    "app:install",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:install",
+   "kind": "missing_required_arg",
+   "argv": [
+    "app:install"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:install",
+   "kind": "flag_with_value",
+   "argv": [
+    "app:install",
+    "x",
+    "--keep-disabled=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:install",
+   "kind": "flag_with_value",
+   "argv": [
+    "app:install",
+    "x",
+    "--allow-unstable=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:list",
+   "kind": "minimal",
+   "argv": [
+    "app:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "app:list",
+   "kind": "unknown_option",
+   "argv": [
+    "app:list",
+    "--zz-unknown-option"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:list",
+   "kind": "value_required_missing",
+   "argv": [
+    "app:list",
+    "--shipped"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "app:list",
+    "--enabled=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "app:list",
+    "--disabled=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:remove",
+   "kind": "minimal",
+   "argv": [
+    "app:remove",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:remove",
+   "kind": "missing_required_arg",
+   "argv": [
+    "app:remove"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:remove",
+   "kind": "flag_with_value",
+   "argv": [
+    "app:remove",
+    "x",
+    "--keep-data=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:update",
+   "kind": "minimal",
+   "argv": [
+    "app:update"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:update",
+   "kind": "flag_with_value",
+   "argv": [
+    "app:update",
+    "--all=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:update",
+   "kind": "flag_with_value",
+   "argv": [
+    "app:update",
+    "--showonly=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "app:update",
+   "kind": "flag_with_value",
+   "argv": [
+    "app:update",
+    "--showcurrent=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "background:cron",
+   "kind": "minimal",
+   "argv": [
+    "background:cron"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "background-job:delete",
+   "kind": "minimal",
+   "argv": [
+    "background-job:delete",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "background-job:delete",
+   "kind": "missing_required_arg",
+   "argv": [
+    "background-job:delete"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "background-job:execute",
+   "kind": "minimal",
+   "argv": [
+    "background-job:execute",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "background-job:execute",
+   "kind": "missing_required_arg",
+   "argv": [
+    "background-job:execute"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "background-job:execute",
+   "kind": "flag_with_value",
+   "argv": [
+    "background-job:execute",
+    "x",
+    "--force-execute=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "background-job:history",
+   "kind": "minimal",
+   "argv": [
+    "background-job:history"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "background-job:history",
+   "kind": "value_required_missing",
+   "argv": [
+    "background-job:history",
+    "--limit"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "background-job:history",
+   "kind": "value_required_missing",
+   "argv": [
+    "background-job:history",
+    "--class"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "background-job:history",
+   "kind": "value_required_missing",
+   "argv": [
+    "background-job:history",
+    "--status"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "background-job:list",
+   "kind": "minimal",
+   "argv": [
+    "background-job:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "background-job:running",
+   "kind": "minimal",
+   "argv": [
+    "background-job:running"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "broadcast:test",
+   "kind": "minimal",
+   "argv": [
+    "broadcast:test",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "broadcast:test",
+   "kind": "missing_required_arg",
+   "argv": [
+    "broadcast:test"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:export",
+   "kind": "minimal",
+   "argv": [
+    "calendar:export",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:export",
+   "kind": "missing_required_arg",
+   "argv": [
+    "calendar:export"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:export",
+   "kind": "value_required_missing",
+   "argv": [
+    "calendar:export",
+    "x",
+    "x",
+    "--format"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:export",
+   "kind": "value_required_missing",
+   "argv": [
+    "calendar:export",
+    "x",
+    "x",
+    "--location"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:import",
+   "kind": "minimal",
+   "argv": [
+    "calendar:import",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:import",
+   "kind": "missing_required_arg",
+   "argv": [
+    "calendar:import"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:import",
+   "kind": "value_required_missing",
+   "argv": [
+    "calendar:import",
+    "x",
+    "x",
+    "--errors"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:import",
+   "kind": "value_required_missing",
+   "argv": [
+    "calendar:import",
+    "x",
+    "x",
+    "--validation"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:import",
+   "kind": "flag_with_value",
+   "argv": [
+    "calendar:import",
+    "x",
+    "x",
+    "--supersede=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:import",
+   "kind": "flag_with_value",
+   "argv": [
+    "calendar:import",
+    "x",
+    "x",
+    "--show-created=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:import",
+   "kind": "flag_with_value",
+   "argv": [
+    "calendar:import",
+    "x",
+    "x",
+    "--show-updated=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:import",
+   "kind": "flag_with_value",
+   "argv": [
+    "calendar:import",
+    "x",
+    "x",
+    "--show-skipped=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "calendar:import",
+   "kind": "flag_with_value",
+   "argv": [
+    "calendar:import",
+    "x",
+    "x",
+    "--show-errors=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:check",
+   "kind": "minimal",
+   "argv": [
+    "circles:check"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:check",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:check",
+    "--capabilities=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:check",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:check",
+    "--type"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:check",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:check",
+    "--alpha=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:check",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:check",
+    "--test"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:maintenance",
+   "kind": "minimal",
+   "argv": [
+    "circles:maintenance"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:maintenance",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:maintenance",
+    "--refresh-display-name"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:maintenance",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:maintenance",
+    "--fix-saml-users-display-name=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:maintenance",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:maintenance",
+    "--fix-ldap-users-display-name=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:maintenance",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:maintenance",
+    "--level"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:maintenance",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:maintenance",
+    "--reset=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:maintenance",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:maintenance",
+    "--clean-shares=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:maintenance",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:maintenance",
+    "--uninstall=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:maintenance",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:maintenance",
+    "--force-refresh=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:config",
+   "kind": "minimal",
+   "argv": [
+    "circles:manage:config",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:config",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:manage:config"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:config",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:manage:config",
+    "x",
+    "--initiator"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:config",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:manage:config",
+    "x",
+    "--initiator-type"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:config",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:config",
+    "x",
+    "--super-session=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:config",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:config",
+    "x",
+    "--status-code=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:config",
+   "kind": "variadic_one",
+   "argv": [
+    "circles:manage:config",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:create",
+   "kind": "minimal",
+   "argv": [
+    "circles:manage:create",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:create",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:manage:create"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:create",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:create",
+    "x",
+    "x",
+    "--personal=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:create",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:create",
+    "x",
+    "x",
+    "--local=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:destroy",
+   "kind": "minimal",
+   "argv": [
+    "circles:manage:destroy",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:destroy",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:manage:destroy"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:details",
+   "kind": "minimal",
+   "argv": [
+    "circles:manage:details",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:details",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:manage:details"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:details",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:manage:details",
+    "x",
+    "--instance"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:edit",
+   "kind": "minimal",
+   "argv": [
+    "circles:manage:edit",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:edit",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:manage:edit"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:join",
+   "kind": "minimal",
+   "argv": [
+    "circles:manage:join",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:join",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:manage:join"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:leave",
+   "kind": "minimal",
+   "argv": [
+    "circles:manage:leave",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:leave",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:manage:leave"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:list",
+   "kind": "minimal",
+   "argv": [
+    "circles:manage:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:list",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:manage:list",
+    "--member"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:list",
+    "--def=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:list",
+    "--display-name=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:list",
+    "--system=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:list",
+    "--hidden=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:list",
+    "--backend=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:list",
+    "--single=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:setting",
+   "kind": "minimal",
+   "argv": [
+    "circles:manage:setting",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:setting",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:manage:setting"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:setting",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:manage:setting",
+    "x",
+    "--unset=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:manage:setting",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:manage:setting",
+    "x",
+    "--test-password"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:members:add",
+   "kind": "minimal",
+   "argv": [
+    "circles:members:add",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:members:add",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:members:add"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:members:details",
+   "kind": "minimal",
+   "argv": [
+    "circles:members:details",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:members:details",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:members:details"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:members:level",
+   "kind": "minimal",
+   "argv": [
+    "circles:members:level",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:members:level",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:members:level"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:members:level",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:members:level",
+    "x",
+    "x",
+    "--circle"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:members:list",
+   "kind": "minimal",
+   "argv": [
+    "circles:members:list",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:members:list",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:members:list"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:members:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:members:list",
+    "x",
+    "--inherited=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:members:list",
+   "kind": "bool_true",
+   "argv": [
+    "circles:members:list",
+    "x",
+    "--tree=true"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:members:list",
+   "kind": "bool_false",
+   "argv": [
+    "circles:members:list",
+    "x",
+    "--tree=false"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:members:remove",
+   "kind": "minimal",
+   "argv": [
+    "circles:members:remove",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:members:remove",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:members:remove"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:members:search",
+   "kind": "minimal",
+   "argv": [
+    "circles:members:search",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:members:search",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:members:search"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:memberships",
+   "kind": "minimal",
+   "argv": [
+    "circles:memberships"
+   ],
+   "outcome": "conditional",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:migrate:customgroups",
+   "kind": "minimal",
+   "argv": [
+    "circles:migrate:customgroups"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:oidc:sync-memberships",
+   "kind": "minimal",
+   "argv": [
+    "circles:oidc:sync-memberships"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:remote",
+   "kind": "minimal",
+   "argv": [
+    "circles:remote"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:remote",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:remote",
+    "--iface"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:remote",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:remote",
+    "--yes=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:scim:add-remote-instance",
+   "kind": "minimal",
+   "argv": [
+    "circles:scim:add-remote-instance",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:scim:add-remote-instance",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:scim:add-remote-instance"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:scim:remove-remote-instance",
+   "kind": "minimal",
+   "argv": [
+    "circles:scim:remove-remote-instance",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:scim:remove-remote-instance",
+   "kind": "missing_required_arg",
+   "argv": [
+    "circles:scim:remove-remote-instance"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:scim:sync-circles",
+   "kind": "minimal",
+   "argv": [
+    "circles:scim:sync-circles"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:scim:sync-federated-moderators",
+   "kind": "minimal",
+   "argv": [
+    "circles:scim:sync-federated-moderators"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:shares:files",
+   "kind": "minimal",
+   "argv": [
+    "circles:shares:files"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:shares:files",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:shares:files",
+    "--to"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:shares:files",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:shares:files",
+    "--with"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:shares:files",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:shares:files",
+    "--by"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:sync",
+   "kind": "minimal",
+   "argv": [
+    "circles:sync"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "circles:sync",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:sync",
+    "--migration=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:sync",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:sync",
+    "--force-run=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:sync",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:sync",
+    "--apps=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:sync",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:sync",
+    "--users=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:sync",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:sync",
+    "--groups=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:sync",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:sync",
+    "--contacts=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:sync",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:sync",
+    "--remotes=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:sync",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:sync",
+    "--global-scale=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:test",
+   "kind": "minimal",
+   "argv": [
+    "circles:test"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "circles:test",
+   "kind": "value_required_missing",
+   "argv": [
+    "circles:test",
+    "--are-you-aware-this-will-delete-all-my-data"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:test",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:test",
+    "--skip-init=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:test",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:test",
+    "--skip-setup=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "circles:test",
+   "kind": "flag_with_value",
+   "argv": [
+    "circles:test",
+    "--only-setup=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:absence:get",
+   "kind": "minimal",
+   "argv": [
+    "dav:absence:get",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:absence:get",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:absence:get"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:absence:set",
+   "kind": "minimal",
+   "argv": [
+    "dav:absence:set",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:absence:set",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:absence:set"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:clear-calendar-unshares",
+   "kind": "minimal",
+   "argv": [
+    "dav:clear-calendar-unshares",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:clear-calendar-unshares",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:clear-calendar-unshares"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:clear-contacts-photo-cache",
+   "kind": "minimal",
+   "argv": [
+    "dav:clear-contacts-photo-cache"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "dav:create-addressbook",
+   "kind": "minimal",
+   "argv": [
+    "dav:create-addressbook",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:create-addressbook",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:create-addressbook"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:create-calendar",
+   "kind": "minimal",
+   "argv": [
+    "dav:create-calendar",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:create-calendar",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:create-calendar"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:create-subscription",
+   "kind": "minimal",
+   "argv": [
+    "dav:create-subscription",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:create-subscription",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:create-subscription"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:delete-calendar",
+   "kind": "minimal",
+   "argv": [
+    "dav:delete-calendar",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:delete-calendar",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:delete-calendar"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:delete-calendar",
+   "kind": "flag_with_value",
+   "argv": [
+    "dav:delete-calendar",
+    "x",
+    "--birthday=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:delete-subscription",
+   "kind": "minimal",
+   "argv": [
+    "dav:delete-subscription",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:delete-subscription",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:delete-subscription"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:fix-missing-caldav-changes",
+   "kind": "minimal",
+   "argv": [
+    "dav:fix-missing-caldav-changes"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "dav:list-addressbooks",
+   "kind": "minimal",
+   "argv": [
+    "dav:list-addressbooks",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:list-addressbooks",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:list-addressbooks"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:list-calendar-shares",
+   "kind": "minimal",
+   "argv": [
+    "dav:list-calendar-shares",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:list-calendar-shares",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:list-calendar-shares"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:list-calendar-shares",
+   "kind": "value_required_missing",
+   "argv": [
+    "dav:list-calendar-shares",
+    "x",
+    "--calendar-id"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:list-calendars",
+   "kind": "minimal",
+   "argv": [
+    "dav:list-calendars",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:list-calendars",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:list-calendars"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:list-subscriptions",
+   "kind": "minimal",
+   "argv": [
+    "dav:list-subscriptions",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:list-subscriptions",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:list-subscriptions"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:move-calendar",
+   "kind": "minimal",
+   "argv": [
+    "dav:move-calendar",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:move-calendar",
+   "kind": "missing_required_arg",
+   "argv": [
+    "dav:move-calendar"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:remove-invalid-shares",
+   "kind": "minimal",
+   "argv": [
+    "dav:remove-invalid-shares"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "dav:retention:clean-up",
+   "kind": "minimal",
+   "argv": [
+    "dav:retention:clean-up"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "dav:send-event-reminders",
+   "kind": "minimal",
+   "argv": [
+    "dav:send-event-reminders"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "dav:sync-birthday-calendar",
+   "kind": "minimal",
+   "argv": [
+    "dav:sync-birthday-calendar"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "dav:sync-system-addressbook",
+   "kind": "minimal",
+   "argv": [
+    "dav:sync-system-addressbook"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:add-missing-columns",
+   "kind": "minimal",
+   "argv": [
+    "db:add-missing-columns"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:add-missing-columns",
+   "kind": "flag_with_value",
+   "argv": [
+    "db:add-missing-columns",
+    "--dry-run=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:add-missing-indices",
+   "kind": "minimal",
+   "argv": [
+    "db:add-missing-indices"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:add-missing-primary-keys",
+   "kind": "minimal",
+   "argv": [
+    "db:add-missing-primary-keys"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:convert-filecache-bigint",
+   "kind": "minimal",
+   "argv": [
+    "db:convert-filecache-bigint"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:convert-mysql-charset",
+   "kind": "minimal",
+   "argv": [
+    "db:convert-mysql-charset"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:convert-type",
+   "kind": "minimal",
+   "argv": [
+    "db:convert-type",
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:convert-type",
+   "kind": "missing_required_arg",
+   "argv": [
+    "db:convert-type"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:convert-type",
+   "kind": "value_required_missing",
+   "argv": [
+    "db:convert-type",
+    "x",
+    "x",
+    "x",
+    "x",
+    "--port"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:convert-type",
+   "kind": "value_required_missing",
+   "argv": [
+    "db:convert-type",
+    "x",
+    "x",
+    "x",
+    "x",
+    "--password"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:convert-type",
+   "kind": "flag_with_value",
+   "argv": [
+    "db:convert-type",
+    "x",
+    "x",
+    "x",
+    "x",
+    "--clear-schema=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:convert-type",
+   "kind": "flag_with_value",
+   "argv": [
+    "db:convert-type",
+    "x",
+    "x",
+    "x",
+    "x",
+    "--all-apps=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:convert-type",
+   "kind": "value_required_missing",
+   "argv": [
+    "db:convert-type",
+    "x",
+    "x",
+    "x",
+    "x",
+    "--chunk-size"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:index-usage",
+   "kind": "minimal",
+   "argv": [
+    "db:index-usage"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:index-usage",
+   "kind": "flag_with_value",
+   "argv": [
+    "db:index-usage",
+    "--json=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:info",
+   "kind": "minimal",
+   "argv": [
+    "db:info"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:locks",
+   "kind": "minimal",
+   "argv": [
+    "db:locks"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:schema:check",
+   "kind": "minimal",
+   "argv": [
+    "db:schema:check"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:schema:expected",
+   "kind": "minimal",
+   "argv": [
+    "db:schema:expected"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:schema:expected",
+   "kind": "flag_with_value",
+   "argv": [
+    "db:schema:expected",
+    "--sql=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "db:schema:export",
+   "kind": "minimal",
+   "argv": [
+    "db:schema:export"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "db:size",
+   "kind": "minimal",
+   "argv": [
+    "db:size"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "encryption:change-key-storage-root",
+   "kind": "minimal",
+   "argv": [
+    "encryption:change-key-storage-root"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "encryption:decrypt-all",
+   "kind": "minimal",
+   "argv": [
+    "encryption:decrypt-all"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "encryption:disable",
+   "kind": "minimal",
+   "argv": [
+    "encryption:disable"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "encryption:enable",
+   "kind": "minimal",
+   "argv": [
+    "encryption:enable"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "encryption:encrypt-all",
+   "kind": "minimal",
+   "argv": [
+    "encryption:encrypt-all"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "encryption:list-modules",
+   "kind": "minimal",
+   "argv": [
+    "encryption:list-modules"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "encryption:migrate-key-storage-format",
+   "kind": "minimal",
+   "argv": [
+    "encryption:migrate-key-storage-format"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "encryption:set-default-module",
+   "kind": "minimal",
+   "argv": [
+    "encryption:set-default-module",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "encryption:set-default-module",
+   "kind": "missing_required_arg",
+   "argv": [
+    "encryption:set-default-module"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "encryption:show-key-storage-root",
+   "kind": "minimal",
+   "argv": [
+    "encryption:show-key-storage-root"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "encryption:status",
+   "kind": "minimal",
+   "argv": [
+    "encryption:status"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "federation:sync-addressbooks",
+   "kind": "minimal",
+   "argv": [
+    "federation:sync-addressbooks"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "federation:sync-addressbooks",
+   "kind": "flag_with_value",
+   "argv": [
+    "federation:sync-addressbooks",
+    "--full=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "federation:sync-calendars",
+   "kind": "minimal",
+   "argv": [
+    "federation:sync-calendars"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:cleanup",
+   "kind": "minimal",
+   "argv": [
+    "files:cleanup"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:cleanup",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:cleanup",
+    "--skip-filecache-extended=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:copy",
+   "kind": "minimal",
+   "argv": [
+    "files:copy",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:copy",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:copy"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:copy",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:copy",
+    "x",
+    "x",
+    "--no-target-directory=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:delete",
+   "kind": "minimal",
+   "argv": [
+    "files:delete",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:delete",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:delete"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:delete",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:delete",
+    "x",
+    "--skip-trash=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:get",
+   "kind": "minimal",
+   "argv": [
+    "files:get",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:get",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:get"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:list",
+   "kind": "minimal",
+   "argv": [
+    "files:list",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:list",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:list"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:lock",
+   "kind": "minimal",
+   "argv": [
+    "files:lock"
+   ],
+   "outcome": "conditional",
+   "rc": 2,
+   "executed": true
+  },
+  {
+   "command": "files:lock",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:lock",
+    "--status=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:lock",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:lock",
+    "--unlock=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:mkdir",
+   "kind": "minimal",
+   "argv": [
+    "files:mkdir",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:mkdir",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:mkdir"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:mount:list",
+   "kind": "minimal",
+   "argv": [
+    "files:mount:list",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:mount:list",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:mount:list"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:mount:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:mount:list",
+    "x",
+    "--cached-only=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:mount:refresh",
+   "kind": "minimal",
+   "argv": [
+    "files:mount:refresh",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:mount:refresh",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:mount:refresh"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:move",
+   "kind": "minimal",
+   "argv": [
+    "files:move",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:move",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:move"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:delete",
+   "kind": "minimal",
+   "argv": [
+    "files:object:delete",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "files:object:delete",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:object:delete"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:delete",
+   "kind": "value_required_missing",
+   "argv": [
+    "files:object:delete",
+    "x",
+    "--bucket"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:get",
+   "kind": "minimal",
+   "argv": [
+    "files:object:get",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:get",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:object:get"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:info",
+   "kind": "minimal",
+   "argv": [
+    "files:object:info",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:info",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:object:info"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:list",
+   "kind": "minimal",
+   "argv": [
+    "files:object:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:multi:rename-config",
+   "kind": "minimal",
+   "argv": [
+    "files:object:multi:rename-config",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:multi:rename-config",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:object:multi:rename-config"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:multi:users",
+   "kind": "minimal",
+   "argv": [
+    "files:object:multi:users"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:object:multi:users",
+   "kind": "value_required_missing",
+   "argv": [
+    "files:object:multi:users",
+    "--object-store"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:multi:users",
+   "kind": "value_required_missing",
+   "argv": [
+    "files:object:multi:users",
+    "--user"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:orphans",
+   "kind": "minimal",
+   "argv": [
+    "files:object:orphans"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:object:put",
+   "kind": "minimal",
+   "argv": [
+    "files:object:put",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 255,
+   "executed": true
+  },
+  {
+   "command": "files:object:put",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:object:put"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:put",
+   "kind": "minimal",
+   "argv": [
+    "files:put",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:put",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:put"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:recommendations:recommend",
+   "kind": "minimal",
+   "argv": [
+    "files:recommendations:recommend",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:recommendations:recommend",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:recommendations:recommend"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:reminders",
+   "kind": "minimal",
+   "argv": [
+    "files:reminders"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:repair-tree",
+   "kind": "minimal",
+   "argv": [
+    "files:repair-tree"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:repair-tree",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:repair-tree",
+    "--dryRun=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:repair-tree",
+   "kind": "value_required_missing",
+   "argv": [
+    "files:repair-tree",
+    "--storage-id"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:repair-tree",
+   "kind": "value_required_missing",
+   "argv": [
+    "files:repair-tree",
+    "--path"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:sanitize-filenames",
+   "kind": "minimal",
+   "argv": [
+    "files:sanitize-filenames"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:sanitize-filenames",
+   "kind": "value_required_missing",
+   "argv": [
+    "files:sanitize-filenames",
+    "--char-replacement"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:sanitize-filenames",
+   "kind": "variadic_one",
+   "argv": [
+    "files:sanitize-filenames",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:scan",
+   "kind": "minimal",
+   "argv": [
+    "files:scan"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:scan",
+   "kind": "unknown_option",
+   "argv": [
+    "files:scan",
+    "--zz-unknown-option"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:scan",
+   "kind": "bool_true",
+   "argv": [
+    "files:scan",
+    "--generate-metadata=true"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:scan",
+   "kind": "bool_false",
+   "argv": [
+    "files:scan",
+    "--generate-metadata=false"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:scan",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:scan",
+    "--unscanned=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:scan",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:scan",
+    "--shallow=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:scan",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:scan",
+    "--home-only=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:scan",
+   "kind": "variadic_one",
+   "argv": [
+    "files:scan",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:scan-app-data",
+   "kind": "minimal",
+   "argv": [
+    "files:scan-app-data"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:touch",
+   "kind": "minimal",
+   "argv": [
+    "files:touch",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:touch",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:touch"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:touch",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:touch",
+    "x",
+    "--no-create=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:touch",
+   "kind": "value_required_missing",
+   "argv": [
+    "files:touch",
+    "x",
+    "--date"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:transfer-ownership",
+   "kind": "minimal",
+   "argv": [
+    "files:transfer-ownership",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:transfer-ownership",
+   "kind": "missing_required_arg",
+   "argv": [
+    "files:transfer-ownership"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:transfer-ownership",
+   "kind": "value_required_missing",
+   "argv": [
+    "files:transfer-ownership",
+    "x",
+    "x",
+    "--path"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:transfer-ownership",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:transfer-ownership",
+    "x",
+    "x",
+    "--move=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:transfer-ownership",
+   "kind": "bool_true",
+   "argv": [
+    "files:transfer-ownership",
+    "x",
+    "x",
+    "--transfer-incoming-shares=true"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:transfer-ownership",
+   "kind": "bool_false",
+   "argv": [
+    "files:transfer-ownership",
+    "x",
+    "x",
+    "--transfer-incoming-shares=false"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:transfer-ownership",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:transfer-ownership",
+    "x",
+    "x",
+    "--include-external-storage=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:transfer-ownership",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:transfer-ownership",
+    "x",
+    "x",
+    "--force-include-external-storage=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:transfer-ownership",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:transfer-ownership",
+    "x",
+    "x",
+    "--use-user-id=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:windows-compatible-filenames",
+   "kind": "minimal",
+   "argv": [
+    "files:windows-compatible-filenames"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "files:windows-compatible-filenames",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:windows-compatible-filenames",
+    "--enable=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "files:windows-compatible-filenames",
+   "kind": "flag_with_value",
+   "argv": [
+    "files:windows-compatible-filenames",
+    "--disable=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:add",
+   "kind": "minimal",
+   "argv": [
+    "group:add",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "group:add",
+   "kind": "missing_required_arg",
+   "argv": [
+    "group:add"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:add",
+   "kind": "value_required_missing",
+   "argv": [
+    "group:add",
+    "x",
+    "--display-name"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:adduser",
+   "kind": "minimal",
+   "argv": [
+    "group:adduser",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:adduser",
+   "kind": "missing_required_arg",
+   "argv": [
+    "group:adduser"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:adduser",
+   "kind": "variadic_one",
+   "argv": [
+    "group:adduser",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:delete",
+   "kind": "minimal",
+   "argv": [
+    "group:delete",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "group:delete",
+   "kind": "missing_required_arg",
+   "argv": [
+    "group:delete"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:info",
+   "kind": "minimal",
+   "argv": [
+    "group:info",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:info",
+   "kind": "missing_required_arg",
+   "argv": [
+    "group:info"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:list",
+   "kind": "minimal",
+   "argv": [
+    "group:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "group:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "group:list",
+    "--info=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:removeuser",
+   "kind": "minimal",
+   "argv": [
+    "group:removeuser",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:removeuser",
+   "kind": "missing_required_arg",
+   "argv": [
+    "group:removeuser"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "group:removeuser",
+   "kind": "variadic_one",
+   "argv": [
+    "group:removeuser",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:file",
+   "kind": "minimal",
+   "argv": [
+    "info:file",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:file",
+   "kind": "missing_required_arg",
+   "argv": [
+    "info:file"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:file",
+   "kind": "flag_with_value",
+   "argv": [
+    "info:file",
+    "x",
+    "--children=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:file",
+   "kind": "flag_with_value",
+   "argv": [
+    "info:file",
+    "x",
+    "--storage-tree=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:file:space",
+   "kind": "minimal",
+   "argv": [
+    "info:file:space",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:file:space",
+   "kind": "missing_required_arg",
+   "argv": [
+    "info:file:space"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:file:space",
+   "kind": "value_required_missing",
+   "argv": [
+    "info:file:space",
+    "x",
+    "--count"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:storage",
+   "kind": "minimal",
+   "argv": [
+    "info:storage",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:storage",
+   "kind": "missing_required_arg",
+   "argv": [
+    "info:storage"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "info:storages",
+   "kind": "minimal",
+   "argv": [
+    "info:storages"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "integrity:check-app",
+   "kind": "minimal",
+   "argv": [
+    "integrity:check-app"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "integrity:check-core",
+   "kind": "minimal",
+   "argv": [
+    "integrity:check-core"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "integrity:sign-app",
+   "kind": "minimal",
+   "argv": [
+    "integrity:sign-app"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "integrity:sign-app",
+   "kind": "value_required_missing",
+   "argv": [
+    "integrity:sign-app",
+    "--privateKey"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "integrity:sign-app",
+   "kind": "value_required_missing",
+   "argv": [
+    "integrity:sign-app",
+    "--certificate"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "integrity:sign-core",
+   "kind": "minimal",
+   "argv": [
+    "integrity:sign-core"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "l10n:createjs",
+   "kind": "minimal",
+   "argv": [
+    "l10n:createjs"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "l10n:createjs",
+   "kind": "variadic_one",
+   "argv": [
+    "l10n:createjs",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "log:file",
+   "kind": "minimal",
+   "argv": [
+    "log:file"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "log:file",
+   "kind": "value_required_missing",
+   "argv": [
+    "log:file",
+    "--file"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "log:file",
+   "kind": "value_required_missing",
+   "argv": [
+    "log:file",
+    "--rotate-size"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "log:manage",
+   "kind": "minimal",
+   "argv": [
+    "log:manage"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "log:manage",
+   "kind": "value_required_missing",
+   "argv": [
+    "log:manage",
+    "--backend"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "log:manage",
+   "kind": "value_required_missing",
+   "argv": [
+    "log:manage",
+    "--level"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "log:manage",
+   "kind": "value_required_missing",
+   "argv": [
+    "log:manage",
+    "--timezone"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "log:tail",
+   "kind": "minimal",
+   "argv": [
+    "log:tail"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "log:tail",
+   "kind": "flag_with_value",
+   "argv": [
+    "log:tail",
+    "--follow=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "log:tail",
+   "kind": "flag_with_value",
+   "argv": [
+    "log:tail",
+    "--raw=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "log:watch",
+   "kind": "minimal",
+   "argv": [
+    "log:watch"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "maintenance:data-fingerprint",
+   "kind": "minimal",
+   "argv": [
+    "maintenance:data-fingerprint"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "maintenance:mimetype:update-db",
+   "kind": "minimal",
+   "argv": [
+    "maintenance:mimetype:update-db"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "maintenance:mimetype:update-db",
+   "kind": "flag_with_value",
+   "argv": [
+    "maintenance:mimetype:update-db",
+    "--repair-filecache=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "maintenance:mimetype:update-js",
+   "kind": "minimal",
+   "argv": [
+    "maintenance:mimetype:update-js"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "maintenance:mode",
+   "kind": "minimal",
+   "argv": [
+    "maintenance:mode"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "maintenance:mode",
+   "kind": "flag_with_value",
+   "argv": [
+    "maintenance:mode",
+    "--on=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "maintenance:mode",
+   "kind": "flag_with_value",
+   "argv": [
+    "maintenance:mode",
+    "--off=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "maintenance:repair",
+   "kind": "minimal",
+   "argv": [
+    "maintenance:repair"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "maintenance:repair",
+   "kind": "flag_with_value",
+   "argv": [
+    "maintenance:repair",
+    "--include-expensive=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "maintenance:repair-share-owner",
+   "kind": "minimal",
+   "argv": [
+    "maintenance:repair-share-owner"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "maintenance:repair-share-owner",
+   "kind": "flag_with_value",
+   "argv": [
+    "maintenance:repair-share-owner",
+    "--no-confirm=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "maintenance:theme:update",
+   "kind": "minimal",
+   "argv": [
+    "maintenance:theme:update"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "maintenance:update:htaccess",
+   "kind": "minimal",
+   "argv": [
+    "maintenance:update:htaccess"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "memcache:distributed:clear",
+   "kind": "minimal",
+   "argv": [
+    "memcache:distributed:clear"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "memcache:distributed:clear",
+   "kind": "value_required_missing",
+   "argv": [
+    "memcache:distributed:clear",
+    "--prefix"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "memcache:distributed:delete",
+   "kind": "minimal",
+   "argv": [
+    "memcache:distributed:delete",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "memcache:distributed:delete",
+   "kind": "missing_required_arg",
+   "argv": [
+    "memcache:distributed:delete"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "memcache:distributed:get",
+   "kind": "minimal",
+   "argv": [
+    "memcache:distributed:get",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "memcache:distributed:get",
+   "kind": "missing_required_arg",
+   "argv": [
+    "memcache:distributed:get"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "memcache:distributed:set",
+   "kind": "minimal",
+   "argv": [
+    "memcache:distributed:set",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "memcache:distributed:set",
+   "kind": "missing_required_arg",
+   "argv": [
+    "memcache:distributed:set"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "memcache:redis:command",
+   "kind": "minimal",
+   "argv": [
+    "memcache:redis:command",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "memcache:redis:command",
+   "kind": "variadic_one",
+   "argv": [
+    "memcache:redis:command",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "metadata:get",
+   "kind": "minimal",
+   "argv": [
+    "metadata:get",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "metadata:get",
+   "kind": "missing_required_arg",
+   "argv": [
+    "metadata:get"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "metadata:get",
+   "kind": "flag_with_value",
+   "argv": [
+    "metadata:get",
+    "x",
+    "--as-array=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "metadata:get",
+   "kind": "flag_with_value",
+   "argv": [
+    "metadata:get",
+    "x",
+    "--refresh=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "migrations:preview",
+   "kind": "minimal",
+   "argv": [
+    "migrations:preview",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "migrations:preview",
+   "kind": "missing_required_arg",
+   "argv": [
+    "migrations:preview"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:delete",
+   "kind": "minimal",
+   "argv": [
+    "notification:delete",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:delete",
+   "kind": "missing_required_arg",
+   "argv": [
+    "notification:delete"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:generate",
+   "kind": "minimal",
+   "argv": [
+    "notification:generate",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:generate",
+   "kind": "missing_required_arg",
+   "argv": [
+    "notification:generate"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:generate",
+   "kind": "value_required_missing",
+   "argv": [
+    "notification:generate",
+    "x",
+    "x",
+    "--short-parameters"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:generate",
+   "kind": "value_required_missing",
+   "argv": [
+    "notification:generate",
+    "x",
+    "x",
+    "--long-message"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:generate",
+   "kind": "value_required_missing",
+   "argv": [
+    "notification:generate",
+    "x",
+    "x",
+    "--long-parameters"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:generate",
+   "kind": "value_required_missing",
+   "argv": [
+    "notification:generate",
+    "x",
+    "x",
+    "--object-type"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:generate",
+   "kind": "value_required_missing",
+   "argv": [
+    "notification:generate",
+    "x",
+    "x",
+    "--object-id"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:generate",
+   "kind": "flag_with_value",
+   "argv": [
+    "notification:generate",
+    "x",
+    "x",
+    "--dummy=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:generate",
+   "kind": "flag_with_value",
+   "argv": [
+    "notification:generate",
+    "x",
+    "x",
+    "--output-id-only=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:test-push",
+   "kind": "minimal",
+   "argv": [
+    "notification:test-push",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:test-push",
+   "kind": "missing_required_arg",
+   "argv": [
+    "notification:test-push"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:test-push",
+   "kind": "flag_with_value",
+   "argv": [
+    "notification:test-push",
+    "x",
+    "--talk=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "notification:test-push",
+   "kind": "flag_with_value",
+   "argv": [
+    "notification:test-push",
+    "x",
+    "--files=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "oauth2:add-client",
+   "kind": "minimal",
+   "argv": [
+    "oauth2:add-client",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "oauth2:add-client",
+   "kind": "missing_required_arg",
+   "argv": [
+    "oauth2:add-client"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "oauth2:delete-client",
+   "kind": "minimal",
+   "argv": [
+    "oauth2:delete-client",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "oauth2:delete-client",
+   "kind": "missing_required_arg",
+   "argv": [
+    "oauth2:delete-client"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "ocm:keys:activate",
+   "kind": "minimal",
+   "argv": [
+    "ocm:keys:activate"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "ocm:keys:list",
+   "kind": "minimal",
+   "argv": [
+    "ocm:keys:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "ocm:keys:retire",
+   "kind": "minimal",
+   "argv": [
+    "ocm:keys:retire"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "ocm:keys:stage",
+   "kind": "minimal",
+   "argv": [
+    "ocm:keys:stage"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "photos:albums:add",
+   "kind": "minimal",
+   "argv": [
+    "photos:albums:add",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "photos:albums:add",
+   "kind": "missing_required_arg",
+   "argv": [
+    "photos:albums:add"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "photos:albums:create",
+   "kind": "minimal",
+   "argv": [
+    "photos:albums:create",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "photos:albums:create",
+   "kind": "missing_required_arg",
+   "argv": [
+    "photos:albums:create"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "photos:albums:create",
+   "kind": "value_required_missing",
+   "argv": [
+    "photos:albums:create",
+    "x",
+    "x",
+    "--location"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "photos:update-1000-cities",
+   "kind": "minimal",
+   "argv": [
+    "photos:update-1000-cities"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "preview:cleanup",
+   "kind": "minimal",
+   "argv": [
+    "preview:cleanup"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "preview:generate",
+   "kind": "minimal",
+   "argv": [
+    "preview:generate",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "preview:generate",
+   "kind": "missing_required_arg",
+   "argv": [
+    "preview:generate"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "preview:generate",
+   "kind": "value_required_missing",
+   "argv": [
+    "preview:generate",
+    "x",
+    "--size"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "preview:generate",
+   "kind": "flag_with_value",
+   "argv": [
+    "preview:generate",
+    "x",
+    "--crop=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "preview:generate",
+   "kind": "value_required_missing",
+   "argv": [
+    "preview:generate",
+    "x",
+    "--mode"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "preview:reset-rendered-texts",
+   "kind": "minimal",
+   "argv": [
+    "preview:reset-rendered-texts"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "preview:reset-rendered-texts",
+   "kind": "flag_with_value",
+   "argv": [
+    "preview:reset-rendered-texts",
+    "--dry=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "router:list",
+   "kind": "minimal",
+   "argv": [
+    "router:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "router:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "router:list",
+    "--ocs=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "router:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "router:list",
+    "--index=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "router:list",
+   "kind": "variadic_one",
+   "argv": [
+    "router:list",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "router:match",
+   "kind": "minimal",
+   "argv": [
+    "router:match",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "router:match",
+   "kind": "missing_required_arg",
+   "argv": [
+    "router:match"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "router:match",
+   "kind": "value_required_missing",
+   "argv": [
+    "router:match",
+    "x",
+    "--method"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "security:bruteforce:attempts",
+   "kind": "minimal",
+   "argv": [
+    "security:bruteforce:attempts",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "security:bruteforce:attempts",
+   "kind": "missing_required_arg",
+   "argv": [
+    "security:bruteforce:attempts"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "security:bruteforce:attempts",
+   "kind": "value_required_missing",
+   "argv": [
+    "security:bruteforce:attempts",
+    "x",
+    "--interval"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "security:bruteforce:reset",
+   "kind": "minimal",
+   "argv": [
+    "security:bruteforce:reset",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "security:bruteforce:reset",
+   "kind": "missing_required_arg",
+   "argv": [
+    "security:bruteforce:reset"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "security:certificates",
+   "kind": "minimal",
+   "argv": [
+    "security:certificates"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "security:certificates:export",
+   "kind": "minimal",
+   "argv": [
+    "security:certificates:export"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "security:certificates:import",
+   "kind": "minimal",
+   "argv": [
+    "security:certificates:import",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "security:certificates:import",
+   "kind": "missing_required_arg",
+   "argv": [
+    "security:certificates:import"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "security:certificates:remove",
+   "kind": "minimal",
+   "argv": [
+    "security:certificates:remove",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "security:certificates:remove",
+   "kind": "missing_required_arg",
+   "argv": [
+    "security:certificates:remove"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "serverinfo:update-job-statistics",
+   "kind": "minimal",
+   "argv": [
+    "serverinfo:update-job-statistics"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "serverinfo:update-storage-statistics",
+   "kind": "minimal",
+   "argv": [
+    "serverinfo:update-storage-statistics"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "share:list",
+   "kind": "minimal",
+   "argv": [
+    "share:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "share:list",
+   "kind": "value_required_missing",
+   "argv": [
+    "share:list",
+    "--owner"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "share:list",
+   "kind": "value_required_missing",
+   "argv": [
+    "share:list",
+    "--recipient"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "share:list",
+   "kind": "value_required_missing",
+   "argv": [
+    "share:list",
+    "--by"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "share:list",
+   "kind": "value_required_missing",
+   "argv": [
+    "share:list",
+    "--parent"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "share:list",
+   "kind": "flag_with_value",
+   "argv": [
+    "share:list",
+    "--recursive=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "share:list",
+   "kind": "value_required_missing",
+   "argv": [
+    "share:list",
+    "--type"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "share:list",
+   "kind": "value_required_missing",
+   "argv": [
+    "share:list",
+    "--status"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:add-share-recipient",
+   "kind": "minimal",
+   "argv": [
+    "sharing:add-share-recipient",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:add-share-recipient",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:add-share-recipient"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:add-share-recipient",
+   "kind": "value_required_missing",
+   "argv": [
+    "sharing:add-share-recipient",
+    "x",
+    "x",
+    "x",
+    "--actor"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:add-share-source",
+   "kind": "minimal",
+   "argv": [
+    "sharing:add-share-source",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:add-share-source",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:add-share-source"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:cleanup-remote-storages",
+   "kind": "minimal",
+   "argv": [
+    "sharing:cleanup-remote-storages"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "sharing:create-share",
+   "kind": "minimal",
+   "argv": [
+    "sharing:create-share",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:create-share",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:create-share"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:delete-orphan-shares",
+   "kind": "minimal",
+   "argv": [
+    "sharing:delete-orphan-shares"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "sharing:delete-orphan-shares",
+   "kind": "value_required_missing",
+   "argv": [
+    "sharing:delete-orphan-shares",
+    "--with"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:delete-share",
+   "kind": "minimal",
+   "argv": [
+    "sharing:delete-share",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:delete-share",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:delete-share"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:expiration-notification",
+   "kind": "minimal",
+   "argv": [
+    "sharing:expiration-notification"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "sharing:fix-owncloud-group-shares",
+   "kind": "minimal",
+   "argv": [
+    "sharing:fix-owncloud-group-shares"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "sharing:fix-share-owners",
+   "kind": "minimal",
+   "argv": [
+    "sharing:fix-share-owners"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "sharing:get-share",
+   "kind": "minimal",
+   "argv": [
+    "sharing:get-share",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:get-share",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:get-share"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:get-shares",
+   "kind": "minimal",
+   "argv": [
+    "sharing:get-shares"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "sharing:get-shares",
+   "kind": "value_required_missing",
+   "argv": [
+    "sharing:get-shares",
+    "--filter-source-type-class"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:get-shares",
+   "kind": "value_required_missing",
+   "argv": [
+    "sharing:get-shares",
+    "--filter-source-type-value"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:get-shares",
+   "kind": "value_required_missing",
+   "argv": [
+    "sharing:get-shares",
+    "--filter-state"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:get-shares",
+   "kind": "value_required_missing",
+   "argv": [
+    "sharing:get-shares",
+    "--filter-user-status"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:get-shares",
+   "kind": "value_required_missing",
+   "argv": [
+    "sharing:get-shares",
+    "--last-share-id"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:get-shares",
+   "kind": "value_required_missing",
+   "argv": [
+    "sharing:get-shares",
+    "--limit"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:remove-share-recipient",
+   "kind": "minimal",
+   "argv": [
+    "sharing:remove-share-recipient",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:remove-share-recipient",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:remove-share-recipient"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:remove-share-source",
+   "kind": "minimal",
+   "argv": [
+    "sharing:remove-share-source",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:remove-share-source",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:remove-share-source"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:select-share-permission-preset",
+   "kind": "minimal",
+   "argv": [
+    "sharing:select-share-permission-preset",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:select-share-permission-preset",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:select-share-permission-preset"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-permission",
+   "kind": "minimal",
+   "argv": [
+    "sharing:update-share-permission",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-permission",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:update-share-permission"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-property",
+   "kind": "minimal",
+   "argv": [
+    "sharing:update-share-property",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-property",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:update-share-property"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-recipient-permission",
+   "kind": "minimal",
+   "argv": [
+    "sharing:update-share-recipient-permission",
+    "x",
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-recipient-permission",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:update-share-recipient-permission"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-recipient-secret",
+   "kind": "minimal",
+   "argv": [
+    "sharing:update-share-recipient-secret",
+    "x",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-recipient-secret",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:update-share-recipient-secret"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-state",
+   "kind": "minimal",
+   "argv": [
+    "sharing:update-share-state",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-state",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:update-share-state"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-user-status",
+   "kind": "minimal",
+   "argv": [
+    "sharing:update-share-user-status",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "sharing:update-share-user-status",
+   "kind": "missing_required_arg",
+   "argv": [
+    "sharing:update-share-user-status"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "snowflake:decode",
+   "kind": "minimal",
+   "argv": [
+    "snowflake:decode",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "snowflake:decode",
+   "kind": "missing_required_arg",
+   "argv": [
+    "snowflake:decode"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "support:report",
+   "kind": "minimal",
+   "argv": [
+    "support:report"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:add",
+   "kind": "minimal",
+   "argv": [
+    "tag:add",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:add",
+   "kind": "missing_required_arg",
+   "argv": [
+    "tag:add"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:delete",
+   "kind": "minimal",
+   "argv": [
+    "tag:delete"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:edit",
+   "kind": "minimal",
+   "argv": [
+    "tag:edit"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:files:add",
+   "kind": "minimal",
+   "argv": [
+    "tag:files:add",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:files:add",
+   "kind": "missing_required_arg",
+   "argv": [
+    "tag:files:add"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:files:delete",
+   "kind": "minimal",
+   "argv": [
+    "tag:files:delete",
+    "x",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:files:delete",
+   "kind": "missing_required_arg",
+   "argv": [
+    "tag:files:delete"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:files:delete-all",
+   "kind": "minimal",
+   "argv": [
+    "tag:files:delete-all",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:files:delete-all",
+   "kind": "missing_required_arg",
+   "argv": [
+    "tag:files:delete-all"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "tag:list",
+   "kind": "minimal",
+   "argv": [
+    "tag:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "taskprocessing:task-type:set-enabled",
+   "kind": "minimal",
+   "argv": [
+    "taskprocessing:task-type:set-enabled",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "taskprocessing:task-type:set-enabled",
+   "kind": "missing_required_arg",
+   "argv": [
+    "taskprocessing:task-type:set-enabled"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "taskprocessing:task:cleanup",
+   "kind": "minimal",
+   "argv": [
+    "taskprocessing:task:cleanup"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "taskprocessing:task:get",
+   "kind": "minimal",
+   "argv": [
+    "taskprocessing:task:get",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "taskprocessing:task:get",
+   "kind": "missing_required_arg",
+   "argv": [
+    "taskprocessing:task:get"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "taskprocessing:task:list",
+   "kind": "minimal",
+   "argv": [
+    "taskprocessing:task:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "taskprocessing:task:stats",
+   "kind": "minimal",
+   "argv": [
+    "taskprocessing:task:stats"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "text:reset",
+   "kind": "minimal",
+   "argv": [
+    "text:reset"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "theming:config",
+   "kind": "minimal",
+   "argv": [
+    "theming:config"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "trashbin:cleanup",
+   "kind": "minimal",
+   "argv": [
+    "trashbin:cleanup"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "trashbin:cleanup",
+   "kind": "flag_with_value",
+   "argv": [
+    "trashbin:cleanup",
+    "--all-users=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "trashbin:cleanup",
+   "kind": "variadic_one",
+   "argv": [
+    "trashbin:cleanup",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "trashbin:expire",
+   "kind": "minimal",
+   "argv": [
+    "trashbin:expire"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "trashbin:expire",
+   "kind": "variadic_one",
+   "argv": [
+    "trashbin:expire",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "trashbin:restore",
+   "kind": "minimal",
+   "argv": [
+    "trashbin:restore"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "trashbin:restore",
+   "kind": "variadic_one",
+   "argv": [
+    "trashbin:restore",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "trashbin:size",
+   "kind": "minimal",
+   "argv": [
+    "trashbin:size"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "twofactor_totp:cleanup",
+   "kind": "minimal",
+   "argv": [
+    "twofactor_totp:cleanup"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "twofactorauth:cleanup",
+   "kind": "minimal",
+   "argv": [
+    "twofactorauth:cleanup",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "twofactorauth:cleanup",
+   "kind": "missing_required_arg",
+   "argv": [
+    "twofactorauth:cleanup"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "twofactorauth:disable",
+   "kind": "minimal",
+   "argv": [
+    "twofactorauth:disable",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "twofactorauth:disable",
+   "kind": "missing_required_arg",
+   "argv": [
+    "twofactorauth:disable"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "twofactorauth:enable",
+   "kind": "minimal",
+   "argv": [
+    "twofactorauth:enable",
+    "x",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "twofactorauth:enable",
+   "kind": "missing_required_arg",
+   "argv": [
+    "twofactorauth:enable"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "twofactorauth:enforce",
+   "kind": "minimal",
+   "argv": [
+    "twofactorauth:enforce"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "twofactorauth:state",
+   "kind": "minimal",
+   "argv": [
+    "twofactorauth:state",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "twofactorauth:state",
+   "kind": "missing_required_arg",
+   "argv": [
+    "twofactorauth:state"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "update:check",
+   "kind": "minimal",
+   "argv": [
+    "update:check"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "user:add",
+   "kind": "minimal",
+   "argv": [
+    "user:add",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:add",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:add"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:add",
+   "kind": "unknown_option",
+   "argv": [
+    "user:add",
+    "x",
+    "--zz-unknown-option"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:add",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:add",
+    "x",
+    "--password-from-env=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:add",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:add",
+    "x",
+    "--generate-password=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:add",
+   "kind": "value_required_missing",
+   "argv": [
+    "user:add",
+    "x",
+    "--email"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:add",
+   "kind": "minimal",
+   "argv": [
+    "user:auth-tokens:add",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:add",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:auth-tokens:add"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:add",
+   "kind": "value_required_missing",
+   "argv": [
+    "user:auth-tokens:add",
+    "x",
+    "--name"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:add",
+   "kind": "value_required_missing",
+   "argv": [
+    "user:auth-tokens:add",
+    "x",
+    "--login-name"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:delete",
+   "kind": "minimal",
+   "argv": [
+    "user:auth-tokens:delete",
+    "x"
+   ],
+   "outcome": "conditional",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:delete",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:auth-tokens:delete"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:delete",
+   "kind": "value_required_missing",
+   "argv": [
+    "user:auth-tokens:delete",
+    "x",
+    "--last-used-before"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:delete",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:auth-tokens:delete",
+    "x",
+    "--cancel-wipe=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:list",
+   "kind": "minimal",
+   "argv": [
+    "user:auth-tokens:list",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:auth-tokens:list",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:auth-tokens:list"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:clear-avatar-cache",
+   "kind": "minimal",
+   "argv": [
+    "user:clear-avatar-cache"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "user:delete",
+   "kind": "minimal",
+   "argv": [
+    "user:delete",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "user:delete",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:delete"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:disable",
+   "kind": "minimal",
+   "argv": [
+    "user:disable",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:disable",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:disable"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:enable",
+   "kind": "minimal",
+   "argv": [
+    "user:enable",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:enable",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:enable"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:info",
+   "kind": "minimal",
+   "argv": [
+    "user:info",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:info",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:info"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:keys:verify",
+   "kind": "minimal",
+   "argv": [
+    "user:keys:verify",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:keys:verify",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:keys:verify"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:keys:verify",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:keys:verify",
+    "x",
+    "--update=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:lastseen",
+   "kind": "minimal",
+   "argv": [
+    "user:lastseen"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:lastseen",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:lastseen",
+    "--exclude-disabled=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:list",
+   "kind": "minimal",
+   "argv": [
+    "user:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "user:profile",
+   "kind": "minimal",
+   "argv": [
+    "user:profile",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:profile",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:profile"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:profile",
+   "kind": "value_required_missing",
+   "argv": [
+    "user:profile",
+    "x",
+    "--default-value"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:profile",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:profile",
+    "x",
+    "--update-only=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:profile",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:profile",
+    "x",
+    "--delete=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:profile",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:profile",
+    "x",
+    "--error-if-not-exists=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:report",
+   "kind": "minimal",
+   "argv": [
+    "user:report"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "user:report",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:report",
+    "--count-dirs=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:resetpassword",
+   "kind": "minimal",
+   "argv": [
+    "user:resetpassword",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:resetpassword",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:resetpassword"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:resetpassword",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:resetpassword",
+    "x",
+    "--no-password=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:setting",
+   "kind": "minimal",
+   "argv": [
+    "user:setting",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:setting",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:setting"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:setting",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:setting",
+    "x",
+    "--ignore-missing-user=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:sync-account-data",
+   "kind": "minimal",
+   "argv": [
+    "user:sync-account-data"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "user:welcome",
+   "kind": "minimal",
+   "argv": [
+    "user:welcome",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:welcome",
+   "kind": "missing_required_arg",
+   "argv": [
+    "user:welcome"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "user:welcome",
+   "kind": "flag_with_value",
+   "argv": [
+    "user:welcome",
+    "x",
+    "--reset-password=x"
+   ],
+   "outcome": "parser_rejected",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "versions:cleanup",
+   "kind": "minimal",
+   "argv": [
+    "versions:cleanup"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "versions:cleanup",
+   "kind": "variadic_one",
+   "argv": [
+    "versions:cleanup",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "versions:expire",
+   "kind": "minimal",
+   "argv": [
+    "versions:expire"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "versions:expire",
+   "kind": "variadic_one",
+   "argv": [
+    "versions:expire",
+    "x"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 1,
+   "executed": true
+  },
+  {
+   "command": "webhook_listeners:list",
+   "kind": "minimal",
+   "argv": [
+    "webhook_listeners:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "workflows:list",
+   "kind": "minimal",
+   "argv": [
+    "workflows:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  },
+  {
+   "command": "workflows:runtime:list",
+   "kind": "minimal",
+   "argv": [
+    "workflows:runtime:list"
+   ],
+   "outcome": "parser_accepted",
+   "rc": 0,
+   "executed": true
+  }
+ ]
+}
