@@ -1,0 +1,32 @@
+---
+- name: Verify the installation and cache settings
+  hosts: all
+  become: true
+  tasks:
+    - name: Read Nextcloud status
+      nextcloud.admin.run_occ:
+        command: status --output=json
+        nextcloud_path: /opt/nextcloud
+      register: status
+      changed_when: false
+    - name: Check that Nextcloud is installed
+      ansible.builtin.assert:
+        that: (status.stdout | from_json).installed | bool
+    - name: Read local cache class
+      nextcloud.admin.run_occ:
+        command: config:system:get memcache.local
+        nextcloud_path: /opt/nextcloud
+      register: cache
+      changed_when: false
+    - name: Check the cache class retains namespace separators
+      ansible.builtin.assert:
+        that: cache.stdout | trim == '\OC\Memcache\APCu'
+    - name: Read locking cache class
+      nextcloud.admin.run_occ:
+        command: config:system:get memcache.locking
+        nextcloud_path: /opt/nextcloud
+      register: locking_cache
+      changed_when: false
+    - name: Check Redis is configured for file locking
+      ansible.builtin.assert:
+        that: locking_cache.stdout | trim == '\OC\Memcache\Redis'

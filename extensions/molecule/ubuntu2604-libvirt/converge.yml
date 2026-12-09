@@ -1,0 +1,13 @@
+---
+- name: Install Nextcloud on Ubuntu 26.04
+  hosts: all
+  become: true
+  vars:
+    php_ver: '8.5'
+    php_install_external_repos: false
+    nextcloud_install_db: false
+    nextcloud_db_backend: sqlite
+    nextcloud_disable_websrv_default_site: true
+    nextcloud_admin_pwd: molecule-test-only
+  roles:
+    - role: nextcloud.admin.install_nextcloud

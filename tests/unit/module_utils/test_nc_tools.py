@@ -6,6 +6,9 @@ from ansible_collections.nextcloud.admin.plugins.module_utils.nc_tools import (
 )
 import ansible_collections.nextcloud.admin.plugins.module_utils.exceptions as occ_exceptions
 import unittest
+import os
+import tempfile
+import threading
 from unittest.mock import MagicMock, patch
 
 # Mock the module object with necessary parameters
@@ -138,19 +141,16 @@ class TestExecuteOccCommand(unittest.TestCase):
 class TestRunOcc(unittest.TestCase):
 
     def setUp(self):
-        self.mock_process = patch(
-            "ansible_collections.nextcloud.admin.plugins.module_utils.nc_tools.Process"
-        ).start()
+        self.mock_context = patch(
+            "ansible_collections.nextcloud.admin.plugins.module_utils.nc_tools.get_context"
+        ).start().return_value
+        self.mock_process = self.mock_context.Process
         self.mock_instance = self.mock_process.return_value
         self.mock_instance.start.return_value = None
         self.mock_instance.join.return_value = None
 
         self.mock_pipe_parent, self.mock_pipe_child = MagicMock(), MagicMock()
-        patcher_pipe = patch(
-            "ansible_collections.nextcloud.admin.plugins.module_utils.nc_tools.Pipe",
-            return_value=(self.mock_pipe_parent, self.mock_pipe_child),
-        )
-        patcher_pipe.start()
+        self.mock_context.Pipe.return_value = (self.mock_pipe_parent, self.mock_pipe_child)
 
         self.mock_pipe_parent.recv.return_value = {
             "rc": 0,
@@ -257,6 +257,18 @@ class TestRunOcc(unittest.TestCase):
 
         with self.assertRaises(occ_exceptions.OccExceptions):
             run_occ(mocked_module, "foo --baz")
+
+
+class TestRunOccProcess(unittest.TestCase):
+    def test_module_with_unpicklable_lock(self):
+        # A real child process must work even when its Ansible module cannot be pickled.
+        with tempfile.TemporaryDirectory() as path:
+            open(os.path.join(path, "occ"), "w").close()
+            module = MagicMock()
+            module.params = {"nextcloud_path": path, "php_runtime": "php"}
+            module.lock = threading.Lock()
+            module.run_command.return_value = (0, "ok", "")
+            self.assertEqual(run_occ(module, "status"), (0, "ok", "", False))
 
 
 class TestRunPhpInline(unittest.TestCase):
