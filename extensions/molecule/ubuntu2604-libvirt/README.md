@@ -1,8 +1,8 @@
 # Ubuntu 26.04 libvirt smoke test
 
 This scenario installs the latest Nextcloud with Ubuntu's PHP 8.5, Apache,
-Redis, SQLite, and a self-signed certificate. The credentials are for the
-disposable VM only. SQLite and the certificate are not production defaults.
+Redis, MariaDB, and a self-signed certificate. The credentials are for the
+disposable VM only. The certificate is not a production default.
 
 Install Molecule, the Vagrant driver (`molecule-plugins[vagrant]`), the
 `community.vagrant` collection, Vagrant with the `vagrant-libvirt` plugin,

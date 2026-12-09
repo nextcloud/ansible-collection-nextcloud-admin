@@ -6,7 +6,7 @@ driver:
   provider:
     name: libvirt
 platforms:
-  - name: nextcloud-ubuntu2604
+  - name: nextcloud-ubuntu2604-mariadb
     box: cloudsoe/ubuntu-26.04
     cpus: 2
     memory: 4096

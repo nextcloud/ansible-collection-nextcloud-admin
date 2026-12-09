@@ -5,8 +5,11 @@
   vars:
     php_ver: '8.5'
     php_install_external_repos: false
-    nextcloud_install_db: false
-    nextcloud_db_backend: sqlite
+    nextcloud_install_db: true
+    nextcloud_db_backend: mariadb
+    mysql_daemon: mariadb
+    nextcloud_db_pwd: molecule-db-test-only
+    nextcloud_mysql_root_pwd: molecule-root-test-only
     nextcloud_disable_websrv_default_site: true
     nextcloud_admin_pwd: molecule-test-only
   roles:

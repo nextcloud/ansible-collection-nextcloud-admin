@@ -12,6 +12,20 @@
     - name: Check that Nextcloud is installed
       ansible.builtin.assert:
         that: (status.stdout | from_json).installed | bool
+    - name: Read configured database type
+      nextcloud.admin.run_occ:
+        command: config:system:get dbtype
+        nextcloud_path: /opt/nextcloud
+      register: database_type
+      changed_when: false
+    - name: Check Nextcloud is using the MySQL-compatible database driver
+      ansible.builtin.assert:
+        that: database_type.stdout | trim == 'mysql'
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+    - name: Check MariaDB is running
+      ansible.builtin.assert:
+        that: ansible_facts.services['mariadb.service'].state == 'running'
     - name: Read local cache class
       nextcloud.admin.run_occ:
         command: config:system:get memcache.local
