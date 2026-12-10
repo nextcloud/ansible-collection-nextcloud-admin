@@ -141,16 +141,23 @@ class TestExecuteOccCommand(unittest.TestCase):
 class TestRunOcc(unittest.TestCase):
 
     def setUp(self):
-        self.mock_context = patch(
-            "ansible_collections.nextcloud.admin.plugins.module_utils.nc_tools.get_context"
-        ).start().return_value
+        self.mock_context = (
+            patch(
+                "ansible_collections.nextcloud.admin.plugins.module_utils.nc_tools.get_context"
+            )
+            .start()
+            .return_value
+        )
         self.mock_process = self.mock_context.Process
         self.mock_instance = self.mock_process.return_value
         self.mock_instance.start.return_value = None
         self.mock_instance.join.return_value = None
 
         self.mock_pipe_parent, self.mock_pipe_child = MagicMock(), MagicMock()
-        self.mock_context.Pipe.return_value = (self.mock_pipe_parent, self.mock_pipe_child)
+        self.mock_context.Pipe.return_value = (
+            self.mock_pipe_parent,
+            self.mock_pipe_child,
+        )
 
         self.mock_pipe_parent.recv.return_value = {
             "rc": 0,
