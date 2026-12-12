@@ -99,6 +99,7 @@ GitHub.sublime-settings
 
 # test credentials
 /extensions/molecule/default/nextcloud_instances
+**/nextcloud_instances/
 **/__pycache__/
 
 # Environments

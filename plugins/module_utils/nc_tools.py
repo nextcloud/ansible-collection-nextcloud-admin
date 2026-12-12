@@ -27,7 +27,7 @@ from __future__ import annotations
 import os
 import json
 import copy
-from multiprocessing import Process, Pipe
+from multiprocessing import get_context
 from textwrap import dedent
 from ansible_collections.nextcloud.admin.plugins.module_utils.exceptions import (
     OccExceptions,
@@ -135,8 +135,10 @@ def run_occ(
         ] + convert_string(command)
 
     # execute the occ command in a child process to keep current privileges
-    module_conn, occ_conn = Pipe()
-    p = Process(
+    # The Ansible module is not picklable; Python 3.14 defaults to forkserver.
+    context = get_context("fork")
+    module_conn, occ_conn = context.Pipe()
+    p = context.Process(
         target=execute_occ_command,
         args=(occ_conn, module, php_exec, full_command),
         kwargs=kwargs,

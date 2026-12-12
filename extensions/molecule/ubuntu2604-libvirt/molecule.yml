@@ -1,0 +1,16 @@
+---
+dependency:
+  name: galaxy
+driver:
+  name: vagrant
+  provider:
+    name: libvirt
+platforms:
+  - name: nextcloud-ubuntu2604-mariadb
+    box: cloudsoe/ubuntu-26.04
+    cpus: 2
+    memory: 4096
+provisioner:
+  name: ansible
+verifier:
+  name: ansible
