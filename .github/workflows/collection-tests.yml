@@ -65,6 +65,16 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
+          python-version: '3.14'
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Install dependencies
@@ -74,7 +84,11 @@ jobs:
 
       - name: Run units tests
         run: |
-          ansible-test units --coverage --requirements
+          for version in 3.12 3.13 3.14; do
+            echo "Running unit tests with Python ${version}"
+            "python${version}" --version
+            ansible-test units --venv --python "${version}" --coverage --requirements
+          done
 
       - name: Generate coverage report
         #if: github.ref_name == 'main'
