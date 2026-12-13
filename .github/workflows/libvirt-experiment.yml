@@ -1,0 +1,79 @@
+---
+name: libvirt Molecule experiment
+
+"on":
+  workflow_dispatch:
+  push:
+    branches:
+      - libvirt-github-ci
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu2604-libvirt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      VAGRANT_DEFAULT_PROVIDER: libvirt
+      PY_COLORS: '1'
+      ANSIBLE_FORCE_COLOR: '1'
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Report runner and check KVM availability
+        run: |
+          uname -a
+          lscpu
+          free -h
+          df -h .
+          if [ ! -c /dev/kvm ]; then
+            echo '::error::This runner does not expose /dev/kvm; nested KVM is unavailable.'
+            exit 1
+          fi
+          ls -l /dev/kvm
+
+      - name: Install virtualization packages
+        run: |
+          curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo tee /usr/share/keyrings/hashicorp-archive-keyring.asc > /dev/null
+          echo 'deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.asc] https://apt.releases.hashicorp.com noble main' | sudo tee /etc/apt/sources.list.d/hashicorp.list
+          sudo apt-get update
+          sudo apt-get install -y acl qemu-kvm libvirt-daemon-system libvirt-clients libvirt-dev \
+            libxslt1-dev libxml2-dev zlib1g-dev ruby-dev vagrant
+          vagrant plugin install vagrant-libvirt
+          sudo systemctl start libvirtd
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm /var/run/libvirt/libvirt-sock
+          virsh -c qemu:///system list --all
+          vagrant --version
+          vagrant plugin list
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install Molecule dependencies
+        run: |
+          python -m pip install --constraint=.github/workflows/constraints.txt \
+            ansible 'molecule==26.12.0' 'molecule-plugins[vagrant]==26.11.0' \
+            'python-vagrant==1.0.0' netaddr PyMySQL
+          ansible-galaxy collection install community.vagrant
+
+      - name: Install pinned Ubuntu box
+        run: >-
+          vagrant box add cloudsoe/ubuntu-26.04
+          https://boxes.cloudsoe.com/cloudsoe/ubuntu-26.04.json
+          --provider libvirt --box-version 202611.15.0
+
+      - name: Run Molecule VM scenario
+        run: molecule test -s ubuntu2604-libvirt
+
+      - name: Clean up VM after failure or cancellation
+        if: ${{ always() }}
+        run: |
+          if command -v molecule >/dev/null && command -v vagrant >/dev/null; then
+            molecule destroy -s ubuntu2604-libvirt
+          else
+            echo 'Molecule or Vagrant was not installed; no test VM was created.'
+          fi
