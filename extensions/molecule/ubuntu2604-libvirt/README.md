@@ -17,3 +17,16 @@ molecule verify -s ubuntu2604-libvirt
 The box is a third-party image based on Ubuntu's cloud image. Vagrant verifies
 its checksum using the publisher's metadata. `molecule destroy -s
 ubuntu2604-libvirt` removes the disposable VM when finished.
+
+## GitHub Actions experiment
+
+The separate `libvirt Molecule experiment` workflow runs the full scenario on a
+GitHub-hosted Ubuntu runner. It checks for `/dev/kvm` before installing the VM
+dependencies and fails with a message if KVM is unavailable. The job has a
+60-minute timeout and attempts cleanup even if the scenario fails or is
+cancelled. GitHub-hosted nested virtualization is not officially supported, so
+availability and reliability must be established experimentally.
+
+For the initial fork experiment, pushing to `libvirt-github-ci` starts the
+workflow. Manual dispatch is available once the workflow exists on the
+repository's default branch. The existing container CI is unchanged.
