@@ -89,6 +89,8 @@ class NCServer:
         result: dict[str, dict[str, str]] = json.loads(
             self.occ(command=command_args)[1]
         )
+        result = {k: {} for k, v in result.items() if v == []}
+
         if shipped:
             self._apps["shipped"] = result
         else:
